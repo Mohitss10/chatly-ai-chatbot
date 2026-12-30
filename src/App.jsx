@@ -5,6 +5,7 @@ import MessageList from './components/MessageList.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import WelcomeScreen from './components/WelcomeScreen.jsx';
 import { INITIAL_CONVERSATIONS } from './data/chatData.js';
+import { getOrCreateSessionId } from './utils/session.js';
 
 const WEBHOOK_URL = import.meta.env.VITE_N8N_WEBHOOK_URL;
 
@@ -89,6 +90,7 @@ export default function App() {
         },
         body: JSON.stringify({
           message: userText,
+          session_id: getOrCreateSessionId(),
         }),
       });
 
