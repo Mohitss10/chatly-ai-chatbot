@@ -81,7 +81,7 @@ export default function AuthBrandHeader({ headingId, title, subtitle }) {
       <div className="flex flex-col gap-gutter-xs">
         <h1
           id={headingId}
-          className="font-headline text-headline-md text-text-primary text-balance"
+          className="font-headline font-semibold text-[clamp(1.25rem,4vw,1.375rem)] leading-[1.35] tracking-[-0.015em] text-text-primary text-balance"
         >
           {title}
         </h1>

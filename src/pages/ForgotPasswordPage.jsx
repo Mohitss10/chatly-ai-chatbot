@@ -36,11 +36,11 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-primary-bg text-text-primary px-gutter-lg py-section">
-      <main className="w-full max-w-md">
+    <div className="min-h-screen min-h-[100dvh] flex flex-col items-center justify-center bg-primary-bg text-text-primary px-gutter-md sm:px-gutter-lg pt-[max(24px,env(safe-area-inset-top))] pb-[max(24px,env(safe-area-inset-bottom))]">
+      <main className="w-full max-w-md min-w-0">
         <section
           aria-labelledby="reset-heading"
-          className="rounded-xl bg-sidebar-bg text-text-primary border border-border-subdued p-gutter-xl sm:p-section flex flex-col gap-gutter-xl"
+          className="w-full min-w-0 rounded-xl bg-sidebar-bg text-text-primary border border-border-subdued p-gutter-lg sm:p-gutter-xl md:p-section flex flex-col gap-gutter-lg sm:gap-gutter-xl"
         >
           <AuthBrandHeader
             headingId="reset-heading"
@@ -81,9 +81,9 @@ export default function ForgotPasswordPage() {
                   Check your inbox
                 </h2>
               </div>
-              <p className="font-body text-body-sm text-text-secondary text-pretty">
+              <p className="font-body text-body-sm text-text-secondary text-pretty break-words [overflow-wrap:anywhere]">
                 We sent a password reset link to{' '}
-                <span className="font-code text-code-md text-text-primary">
+                <span className="font-code text-code-md text-text-primary break-all">
                   {sentEmail}
                 </span>
                 .

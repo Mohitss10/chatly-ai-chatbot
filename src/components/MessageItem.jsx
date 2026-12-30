@@ -8,7 +8,7 @@ function renderInlineCode(text) {
       return (
         <code
           key={index}
-          className="font-code text-code-md bg-sidebar-bg border border-border-subdued/40 px-1.5 py-0.5 rounded-sm text-text-primary"
+          className="font-code text-code-md bg-sidebar-bg border border-border-subdued/40 px-1.5 py-0.5 rounded-sm text-text-primary break-words [overflow-wrap:anywhere]"
         >
           {part.slice(1, -1)}
         </code>
@@ -26,8 +26,8 @@ export default function MessageItem({ message, onRegenerate }) {
   if (message.role === 'user') {
     return (
       <div className="flex justify-end message-enter">
-        <article className="bg-surface-elevated border border-border-subdued/40 rounded-lg px-gutter-lg py-gutter-md max-w-[85%] md:max-w-[82%]">
-          <p className="font-body text-body-md text-text-primary whitespace-pre-wrap break-words text-pretty">
+        <article className="bg-surface-elevated border border-border-subdued/40 rounded-lg px-gutter-md py-gutter-sm sm:px-gutter-lg sm:py-gutter-md max-w-[90%] sm:max-w-[85%] md:max-w-[82%] min-w-0">
+          <p className="font-body text-body-md text-text-primary whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-pretty">
             {message.content}
           </p>
         </article>
@@ -54,7 +54,7 @@ export default function MessageItem({ message, onRegenerate }) {
         <div className="pl-0 sm:pl-8">
           <div
             role="alert"
-            className="bg-surface-elevated border border-border-subdued rounded-md p-gutter-lg max-w-md flex flex-col gap-gutter-md"
+            className="bg-surface-elevated border border-border-subdued rounded-md p-gutter-md sm:p-gutter-lg w-full max-w-md flex flex-col gap-gutter-md"
           >
             <div className="flex flex-col gap-gutter-xs">
               <h3 className="font-title text-title-sm text-text-primary">
@@ -101,9 +101,9 @@ export default function MessageItem({ message, onRegenerate }) {
   }
 
   return (
-    <article className="flex flex-col gap-gutter-lg message-enter">
+    <article className="flex flex-col gap-gutter-md sm:gap-gutter-lg message-enter min-w-0 w-full">
       {/* Assistant Header */}
-      <div className="flex items-center gap-gutter-sm">
+      <div className="flex items-center flex-wrap gap-gutter-sm">
         <div className="w-6 h-6 rounded-sm bg-sidebar-bg border border-border-subdued/50 flex items-center justify-center shrink-0">
           <ChatlyLogo size={14} compact />
         </div>
@@ -118,8 +118,8 @@ export default function MessageItem({ message, onRegenerate }) {
       </div>
 
       {/* Document-style Body */}
-      <div className="flex flex-col gap-gutter-md pl-0 sm:pl-8">
-        <p className="font-body text-body-md text-text-secondary max-w-prose text-pretty whitespace-pre-wrap break-words">
+      <div className="flex flex-col gap-gutter-md pl-0 sm:pl-8 min-w-0 w-full">
+        <p className="font-body text-body-md text-text-secondary max-w-prose text-pretty whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
           {renderInlineCode(message.content)}
         </p>
 
@@ -143,7 +143,7 @@ export default function MessageItem({ message, onRegenerate }) {
         )}
 
         {message.codeBlock && (
-          <div className="rounded-md bg-sidebar-bg border border-border-subdued/50 overflow-hidden my-gutter-xs">
+          <div className="w-full min-w-0 rounded-md bg-sidebar-bg border border-border-subdued/50 overflow-hidden my-gutter-xs">
             <div className="flex items-center justify-between px-gutter-md py-gutter-sm bg-surface-elevated/70 border-b border-border-subdued/40">
               <span className="font-code text-code-sm text-text-secondary">
                 {message.codeBlock.language}

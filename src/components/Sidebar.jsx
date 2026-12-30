@@ -23,7 +23,7 @@ function SidebarContent({
 }) {
   return (
     <>
-      <div className="p-gutter-lg flex flex-col gap-gutter-lg min-h-0 flex-1 overflow-y-auto">
+      <div className={`p-gutter-lg flex flex-col gap-gutter-lg min-h-0 flex-1 overflow-y-auto ${isMobile ? 'pt-[max(16px,env(safe-area-inset-top))]' : ''}`}>
         {/* Top Brand + Collapse/Close */}
         <div className="flex items-center justify-between">
           <button
@@ -145,7 +145,7 @@ function SidebarContent({
       </div>
 
       {/* Bottom Utility Links */}
-      <div className="p-gutter-lg border-t border-border-subdued/30 flex flex-col gap-gutter-xs shrink-0">
+      <div className={`p-gutter-lg border-t border-border-subdued/30 flex flex-col gap-gutter-xs shrink-0 ${isMobile ? 'pb-[max(16px,env(safe-area-inset-bottom))]' : ''}`}>
         <button
           type="button"
           className="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:bg-surface-elevated/60 hover:text-text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-border-subdued"
@@ -222,7 +222,7 @@ export default function Sidebar({
     <>
       {/* Desktop Persistent Sidebar */}
       {isDesktopOpen && (
-        <aside className="hidden md:flex w-[260px] shrink-0 h-screen sticky top-0 bg-sidebar-bg border-r border-border-subdued/40 flex-col justify-between transition-opacity duration-drawer-slide ease-drawer-slide">
+        <aside className="hidden md:flex md:w-[228px] lg:w-[260px] shrink-0 h-screen h-[100dvh] sticky top-0 bg-sidebar-bg border-r border-border-subdued/40 flex-col justify-between transition-opacity duration-drawer-slide ease-drawer-slide">
           <SidebarContent
             conversations={conversations}
             activeConversationId={activeConversationId}
@@ -244,7 +244,7 @@ export default function Sidebar({
             onClick={onCloseMobile}
             aria-hidden="true"
           />
-          <aside className="relative w-[280px] max-w-[85vw] h-full bg-sidebar-bg border-r border-border-subdued/50 flex flex-col justify-between z-50">
+          <aside className="relative w-[280px] max-w-[85vw] h-full max-h-[100dvh] bg-sidebar-bg border-r border-border-subdued/50 flex flex-col justify-between z-50">
             <SidebarContent
               conversations={conversations}
               activeConversationId={activeConversationId}

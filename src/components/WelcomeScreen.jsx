@@ -4,12 +4,12 @@ import ChatlyLogo from './ChatlyLogo.jsx';
 
 export default function WelcomeScreen({ onSelectSuggestion }) {
   return (
-    <div className="w-full max-w-[760px] mx-auto flex flex-col items-center text-center gap-gutter-xl my-auto">
+    <div className="w-full max-w-[760px] mx-auto flex flex-col items-center text-center gap-gutter-lg sm:gap-gutter-xl my-auto py-gutter-sm">
       <div className="flex flex-col items-center gap-gutter-xs md:gap-gutter-sm">
         <div className="w-10 h-10 md:w-11 md:h-11 rounded-md bg-sidebar-bg border border-border-subdued/50 flex items-center justify-center mb-gutter-xs">
           <ChatlyLogo size={22} />
         </div>
-        <h1 className="font-display text-display-lg-mobile md:text-display-lg text-text-primary text-balance">
+        <h1 className="font-display font-semibold text-[clamp(1.625rem,5vw,2.25rem)] leading-[1.2] tracking-[-0.02em] text-text-primary text-balance">
           How can I help you today?
         </h1>
         <p className="font-body text-body-md md:text-body-lg text-text-muted text-pretty">
@@ -24,7 +24,7 @@ export default function WelcomeScreen({ onSelectSuggestion }) {
             key={card.id}
             type="button"
             onClick={() => onSelectSuggestion(card.prompt)}
-            className="h-full bg-surface-elevated border border-border-subdued/60 rounded-md p-gutter-lg cursor-pointer transition-colors duration-state-change ease-state-change hover:border-text-secondary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-border-subdued flex flex-col gap-gutter-xs text-left"
+            className="h-full min-w-0 bg-surface-elevated border border-border-subdued/60 rounded-md p-gutter-md sm:p-gutter-lg cursor-pointer transition-colors duration-state-change ease-state-change hover:border-text-secondary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-border-subdued flex flex-col gap-gutter-xs text-left"
           >
             <div className="flex items-center gap-gutter-sm">
               <span

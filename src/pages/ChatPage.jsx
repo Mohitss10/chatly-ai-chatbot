@@ -231,7 +231,7 @@ export default function ChatPage() {
   }
 
   return (
-    <div className="h-screen w-full flex bg-primary-bg text-text-primary overflow-hidden">
+    <div className="h-screen h-[100dvh] w-full flex bg-primary-bg text-text-primary overflow-hidden">
       <Sidebar
         conversations={conversations}
         activeConversationId={activeConversationId}
@@ -246,7 +246,7 @@ export default function ChatPage() {
         onCloseMobile={() => setIsMobileSidebarOpen(false)}
       />
 
-      <div className="flex-1 min-w-0 h-screen flex flex-col bg-primary-bg">
+      <div className="flex-1 min-w-0 h-screen h-[100dvh] flex flex-col bg-primary-bg">
         <Header
           selectedModel={selectedModel}
           onSelectModel={setSelectedModel}
@@ -256,7 +256,7 @@ export default function ChatPage() {
           onNewChat={handleNewChat}
         />
 
-        <main className="flex-1 min-h-0 overflow-y-auto px-gutter-lg md:px-gutter-xl py-gutter-xl flex flex-col">
+        <main className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-gutter-md sm:px-gutter-lg md:px-gutter-xl py-gutter-lg md:py-gutter-xl flex flex-col">
           {messages.length === 0 && !isGenerating ? (
             <WelcomeScreen onSelectSuggestion={handleSelectSuggestion} />
           ) : (

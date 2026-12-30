@@ -36,10 +36,10 @@ export default function MessageComposer({
   }
 
   return (
-    <footer className="shrink-0 px-gutter-lg md:px-gutter-xl pb-gutter-lg md:pb-gutter-xl pt-gutter-sm bg-primary-bg">
+    <footer className="shrink-0 px-gutter-md sm:px-gutter-lg md:px-gutter-xl pb-[max(12px,env(safe-area-inset-bottom))] sm:pb-gutter-lg md:pb-gutter-xl pt-gutter-sm bg-primary-bg">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-[760px] mx-auto flex flex-col gap-gutter-sm"
+        className="w-full max-w-[760px] mx-auto flex flex-col gap-gutter-sm min-w-0"
       >
         <div className="bg-sidebar-bg border border-border-subdued rounded-xl px-gutter-md md:px-gutter-lg py-gutter-sm md:py-gutter-md flex flex-col gap-gutter-xs md:gap-gutter-sm focus-within:border-text-secondary transition-colors duration-state-change">
           <textarea

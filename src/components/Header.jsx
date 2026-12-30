@@ -34,7 +34,7 @@ export default function Header({
   }, []);
 
   return (
-    <header className="h-14 shrink-0 sticky top-0 z-20 px-gutter-lg md:px-gutter-xl flex items-center justify-between bg-primary-bg border-b border-border-subdued/25">
+    <header className="min-h-14 shrink-0 sticky top-0 z-20 px-gutter-md sm:px-gutter-lg md:px-gutter-xl pt-[env(safe-area-inset-top)] flex items-center justify-between bg-primary-bg border-b border-border-subdued/25">
       <div className="flex items-center gap-gutter-md">
         {/* Mobile Menu Trigger */}
         <button
@@ -83,7 +83,7 @@ export default function Header({
           {menuOpen && (
             <ul
               role="menu"
-              className="absolute left-0 mt-gutter-xs w-60 rounded-md bg-sidebar-bg border border-border-subdued p-gutter-xs z-30"
+              className="absolute left-0 mt-gutter-xs w-[min(15rem,calc(100vw-2rem))] rounded-md bg-sidebar-bg border border-border-subdued p-gutter-xs z-30"
             >
               {MODELS.map((model) => {
                 const isSelected = model.id === selectedModel;

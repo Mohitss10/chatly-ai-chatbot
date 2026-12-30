@@ -63,11 +63,11 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-primary-bg text-text-primary px-gutter-lg py-section">
-      <main className="w-full max-w-md">
+    <div className="min-h-screen min-h-[100dvh] flex flex-col items-center justify-center bg-primary-bg text-text-primary px-gutter-md sm:px-gutter-lg pt-[max(24px,env(safe-area-inset-top))] pb-[max(24px,env(safe-area-inset-bottom))]">
+      <main className="w-full max-w-md min-w-0">
         <section
           aria-labelledby="login-heading"
-          className="rounded-xl bg-sidebar-bg text-text-primary border border-border-subdued p-gutter-xl sm:p-section flex flex-col gap-gutter-xl"
+          className="w-full min-w-0 rounded-xl bg-sidebar-bg text-text-primary border border-border-subdued p-gutter-lg sm:p-gutter-xl md:p-section flex flex-col gap-gutter-lg sm:gap-gutter-xl"
         >
           <AuthBrandHeader
             headingId="login-heading"
@@ -131,7 +131,7 @@ export default function LoginPage() {
 
             {/* Password Input */}
             <div className="flex flex-col gap-gutter-xs">
-              <div className="flex items-center justify-between gap-gutter-sm">
+              <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
                 <label
                   htmlFor="login-password"
                   className="font-label text-label-md text-text-secondary"
@@ -210,7 +210,7 @@ export default function LoginPage() {
             disabled={isSubmitting}
           />
 
-          <footer className="flex items-center justify-center gap-gutter-xs pt-gutter-md border-t border-border-subdued">
+          <footer className="flex flex-wrap items-center justify-center gap-gutter-xs pt-gutter-md border-t border-border-subdued text-center">
             <span className="font-body text-body-sm text-text-muted">
               New to Chatly?
             </span>
