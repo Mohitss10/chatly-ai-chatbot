@@ -1,9 +1,20 @@
 import React from 'react';
 import ChatlyLogo from './ChatlyLogo.jsx';
 
+function getInitials(user) {
+  const source = user?.displayName || user?.email || 'U';
+  const parts = source.trim().split(/[\s@._-]+/).filter(Boolean);
+  if (parts.length >= 2) {
+    return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+  }
+  return source.slice(0, 2).toUpperCase();
+}
+
 function SidebarContent({
   conversations,
   activeConversationId,
+  currentUser,
+  onLogout,
   onSelectConversation,
   onDeleteConversation,
   onNewChat,
@@ -153,6 +164,42 @@ function SidebarContent({
           </span>
           <span className="font-label text-label-md">Help &amp; Support</span>
         </button>
+
+        {onLogout && (
+          <button
+            type="button"
+            onClick={() => {
+              onLogout();
+              if (isMobile) onClose();
+            }}
+            className="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-text-secondary hover:bg-surface-elevated/60 hover:text-text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-border-subdued"
+          >
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+              logout
+            </span>
+            <span className="font-label text-label-md">Log out</span>
+          </button>
+        )}
+
+        {currentUser && (
+          <div className="mt-gutter-sm pt-gutter-sm border-t border-border-subdued/30 flex items-center gap-gutter-md px-gutter-sm py-gutter-xs min-w-0">
+            <div className="w-8 h-8 rounded-full bg-surface-elevated border border-border-subdued/60 flex items-center justify-center shrink-0">
+              <span className="font-label text-label-sm text-text-primary">
+                {getInitials(currentUser)}
+              </span>
+            </div>
+            <div className="flex flex-col min-w-0">
+              <span className="font-label text-label-md text-text-primary truncate">
+                {currentUser.displayName || 'Chatly User'}
+              </span>
+              {currentUser.email && (
+                <span className="font-label text-label-sm text-text-muted truncate">
+                  {currentUser.email}
+                </span>
+              )}
+            </div>
+          </div>
+        )}
       </div>
     </>
   );
@@ -163,6 +210,8 @@ export default function Sidebar({
   activeConversationId,
   isDesktopOpen,
   isMobileOpen,
+  currentUser,
+  onLogout,
   onSelectConversation,
   onDeleteConversation,
   onNewChat,
@@ -177,6 +226,8 @@ export default function Sidebar({
           <SidebarContent
             conversations={conversations}
             activeConversationId={activeConversationId}
+            currentUser={currentUser}
+            onLogout={onLogout}
             onSelectConversation={onSelectConversation}
             onDeleteConversation={onDeleteConversation}
             onNewChat={onNewChat}
@@ -197,6 +248,8 @@ export default function Sidebar({
             <SidebarContent
               conversations={conversations}
               activeConversationId={activeConversationId}
+              currentUser={currentUser}
+              onLogout={onLogout}
               onSelectConversation={onSelectConversation}
               onDeleteConversation={onDeleteConversation}
               onNewChat={onNewChat}
